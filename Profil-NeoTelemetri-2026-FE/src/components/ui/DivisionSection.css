@@ -1,0 +1,150 @@
+.division {
+    padding: 100px 0;
+    background: #05091a; /* Sangat gelap seperti hero section */
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background grid mirip dengan hero */
+.division__bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.division__container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Header */
+.division__header {
+    margin-bottom: 56px;
+    max-width: 700px;
+}
+
+.division__tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #3b5bdb;
+    margin-bottom: 12px;
+}
+
+.division__title {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.2;
+    margin: 0 0 16px 0;
+    letter-spacing: -1px;
+}
+
+.division__subtitle {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Grid for the cards */
+.division__content {
+    width: 100%;
+    margin-top: 40px;
+}
+
+.division__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Base Card */
+.division__card {
+    position: relative;
+    border-radius: 14px; /* Matches the image inner border */
+    cursor: pointer;
+    background: transparent;
+    transition: transform 0.3s ease;
+    z-index: 1;
+}
+
+.division__card:hover {
+    transform: translateY(-8px);
+}
+
+/* Running Glow Border */
+@property --glow-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes spin-glow {
+    0% { --glow-angle: 0deg; }
+    100% { --glow-angle: 360deg; }
+}
+
+.division__card-glow {
+    position: absolute;
+    inset: -3px; /* Slightly larger than image to wrap it as a border */
+    border-radius: 17px;
+    padding: 3px; /* Stroke thickness */
+    background: conic-gradient(from var(--glow-angle), transparent 50%, #3b5bdb 80%, #06b6d4 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.3; /* Default subtle glow */
+    transition: opacity 0.3s ease;
+    z-index: 3; /* Overlaid perfectly on top of image edges */
+}
+
+.division__card:hover .division__card-glow {
+    opacity: 1;
+    animation: spin-glow 2s linear infinite;
+    box-shadow: 0 0 20px rgba(59, 91, 219, 0.4);
+}
+
+/* Rendered Raw PNG Card */
+.division__card-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 14px; /* Matches the inner boundary so the glow leaks outside evenly */
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+
+
+/* Responsive */
+@media (max-width: 900px) {
+    .division__grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+}
+@media (max-width: 768px) {
+    .division {
+        padding: 60px 0;
+    }
+    
+    .division__header {
+        margin-bottom: 40px;
+    }
+}

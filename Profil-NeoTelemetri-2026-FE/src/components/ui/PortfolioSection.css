@@ -1,0 +1,202 @@
+.portfolio {
+    padding: 100px 0;
+    background: #05091a;
+    position: relative;
+}
+
+/* Scroll Reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* Header */
+.portfolio__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 64px;
+}
+
+.portfolio__header-left {
+    max-width: 700px;
+}
+
+.portfolio__tag {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #3b5bdb;
+    margin-bottom: 12px;
+}
+
+.portfolio__title {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.2;
+    margin: 0 0 16px 0;
+    letter-spacing: -1px;
+}
+
+.portfolio__subtitle {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* View all button */
+.portfolio__header-right {
+    display: flex;
+    align-items: center;
+}
+
+.portfolio__view-all {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.9);
+    padding: 6px 6px 6px 20px;
+    border-radius: 999px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.portfolio__view-all:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.portfolio__view-all-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #3b5bdb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.portfolio__view-all:hover .portfolio__view-all-icon {
+    background: #2f4fc9;
+    transform: translateX(2px);
+}
+
+/* Grid */
+.portfolio__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+
+/* Item */
+.portfolio__item {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.portfolio__item-img {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #121829;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.portfolio__item-image-asset {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Inner overlay for hover effect */
+.portfolio__item-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.portfolio__item:hover .portfolio__item-img {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.portfolio__item:hover .portfolio__item-overlay {
+    opacity: 1;
+}
+
+/* Info Text */
+.portfolio__item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.portfolio__item-title {
+    font-family: 'Inter', sans-serif; /* Teks besar selalu Inter */
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0;
+    transition: color 0.2s ease;
+}
+
+.portfolio__item:hover .portfolio__item-title {
+    color: #3b5bdb;
+}
+
+.portfolio__item-subtitle {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.5);
+    margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .portfolio__header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+        margin-bottom: 48px;
+    }
+
+    .portfolio__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .portfolio__grid {
+        grid-template-columns: 1fr;
+    }
+}

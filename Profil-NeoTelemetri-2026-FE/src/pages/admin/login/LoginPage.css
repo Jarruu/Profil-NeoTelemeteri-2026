@@ -1,0 +1,226 @@
+.login-page-container {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+}
+
+/* Left Panel */
+.login-left-panel {
+    flex: 1; /* roughly 50% width */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* Align content toward bottom left as seen in typical auth blocks */
+    padding: 80px 100px;
+    overflow: hidden;
+    background: #0b1021;
+}
+
+/* Background image blending */
+.login-left-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.8;
+    mix-blend-mode: screen;
+}
+
+/* Overlay gradient to help text stand out */
+.login-left-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(3, 5, 12, 0.7) 0%, rgba(20, 30, 80, 0.3) 100%);
+    pointer-events: none;
+}
+
+.login-left-content {
+    position: relative;
+    z-index: 10;
+    margin-bottom: 20px;
+}
+
+.login-logo {
+    max-width: 240px;
+    height: auto;
+    margin-bottom: 40px;
+}
+
+.login-welcome-text {
+    font-family: 'Inter', sans-serif;
+    color: #ffffff;
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0;
+}
+
+/* Right Panel */
+.login-right-panel {
+    flex: 1;
+    background: #fcfcfc; /* Opsi 2 uses a very clean soft white form background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-form-container {
+    width: 100%;
+    max-width: 440px;
+    padding: 40px;
+}
+
+.login-heading {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 40px;
+    font-family: 'Inter', sans-serif;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.login-input-group label {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 10px;
+}
+
+.login-input-group input {
+    width: 100%;
+    padding: 16px 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    font-size: 15px;
+    color: #111827;
+    background: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+}
+
+.login-input-group input::placeholder {
+    color: #9ca3af;
+    font-weight: 500;
+}
+
+.login-input-group input:focus {
+    border-color: #3b5bdb;
+    box-shadow: 0 0 0 4px rgba(59, 91, 219, 0.1);
+}
+
+.password-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-input-wrapper input {
+    padding-right: 50px;
+}
+
+.password-toggle-btn {
+    position: absolute;
+    right: 18px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #6b7280;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.15s ease;
+}
+
+.password-toggle-btn:hover {
+    color: #111827;
+}
+
+.eye-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.login-error-message {
+    color: #dc2626; /* bright red */
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    background: #fef2f2;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #fecaca;
+    margin-top: -8px; /* Pulls it slightly closer to the password field */
+}
+
+.login-submit-btn {
+    margin-top: 16px;
+    background: #112347; /* Opsi 2 dark blue CTA button */
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 18px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.login-submit-btn:hover {
+    background: #0b172d;
+    transform: translateY(-2px);
+}
+
+.login-submit-btn:active {
+    transform: translateY(0);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .login-left-panel {
+        padding: 60px;
+    }
+}
+
+@media (max-width: 768px) {
+    .login-page-container {
+        flex-direction: column;
+        overflow-y: auto;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .login-left-panel {
+        flex: none;
+        height: 380px;
+        padding: 40px 24px;
+    }
+
+    .login-logo {
+        max-width: 180px;
+    }
+
+    .login-welcome-text {
+        font-size: 1.75rem;
+    }
+
+    .login-right-panel {
+        flex: 1;
+        padding: 40px 24px;
+        align-items: flex-start;
+    }
+
+    .login-form-container {
+        padding: 0;
+    }
+}

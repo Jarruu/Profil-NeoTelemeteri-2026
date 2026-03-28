@@ -1,0 +1,234 @@
+.proj-detail-wrapper {
+    background: #0b0e1a;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.proj-detail-main {
+    flex: 1;
+    padding-top: 96px;
+    padding-bottom: 80px;
+}
+
+/* ─── Back button ─── */
+.proj-detail-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.75);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0;
+    margin-bottom: 28px;
+    transition: color 0.2s ease;
+}
+.proj-detail-back-btn:hover {
+    color: #ffffff;
+}
+
+/* ─── Cover image ─── */
+.proj-detail-cover {
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #121829;
+    max-height: 480px;
+}
+.proj-detail-cover__img {
+    width: 100%;
+    height: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    display: block;
+}
+
+/* ─── Title block ─── */
+.proj-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    margin-top: 36px;
+}
+.proj-detail-header__left {
+    flex: 1;
+}
+.proj-detail-header__right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.proj-detail-title {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0 0 10px 0;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+}
+.proj-detail-date {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    color: #3b82f6; /* Blue like the mockup */
+    font-weight: 600;
+    margin: 0;
+}
+
+.proj-detail-website-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 24px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #0b0e1a;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+.proj-detail-website-btn:hover {
+    background: #f0f0f0;
+    transform: translateY(-1px);
+}
+
+.proj-detail-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: rgba(255, 255, 255, 0.9);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ─── Divider ─── */
+.proj-detail-divider {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    margin: 32px 0;
+}
+
+/* ─── Body ─── */
+.proj-detail-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* ─── Generic section with grid bg ─── */
+.proj-detail-section {
+    position: relative;
+    padding: 48px 0;
+    /* subtle grid line separator */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.proj-detail-section:last-of-type {
+    border-bottom: none;
+}
+.proj-detail-section__bg-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 100%);
+}
+.proj-detail-section__content {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+}
+
+.proj-detail-section-title {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 20px 0;
+}
+.proj-detail-section-text {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.72);
+    line-height: 1.85;
+    margin: 0;
+}
+
+/* ─── Tech Stack ─── */
+.proj-detail-techstack {
+    padding: 48px 0 0;
+}
+.proj-detail-techstack__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 28px;
+}
+.proj-detail-tech-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    background: #111726;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 16px;
+    padding: 20px 28px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.proj-detail-tech-item:hover {
+    transform: translateY(-4px);
+    border-color: rgba(59, 91, 219, 0.4);
+}
+.proj-detail-tech-icon {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+}
+.proj-detail-tech-name {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* ─── Not found ─── */
+.proj-detail-not-found {
+    text-align: center;
+    padding: 80px 0;
+    color: #ffffff;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+    .proj-detail-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .proj-detail-header__right {
+        flex-direction: row;
+    }
+    .proj-detail-cover {
+        max-height: 280px;
+    }
+    .proj-detail-techstack__grid {
+        gap: 12px;
+    }
+    .proj-detail-tech-item {
+        padding: 14px 20px;
+    }
+}

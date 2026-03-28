@@ -1,0 +1,156 @@
+.footer {
+    background: #0f1322; /* Warna latar sangat gelap menyesuaikan referensi */
+    color: #ffffff;
+    padding-top: 80px; /* Space atas */
+}
+
+.footer__container {
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- BAGIAN ATAS (Kiri & Kanan) --- */
+.footer__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 64px;
+}
+
+/* 1. Kolom Kiri */
+.footer__left {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+}
+
+.footer__logo-img {
+    margin-bottom: 32px;
+}
+
+.footer__logo-img img {
+    height: 38px;
+    width: auto;
+    object-fit: contain;
+}
+
+.footer__org-type {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0 0 8px 0;
+    color: #e2e8f0;
+}
+
+.footer__brand-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 32px;
+    font-weight: 600;
+    margin: 0 0 20px 0;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+.footer__location {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    color: #cbd5e1;
+}
+
+.footer__loc-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+}
+
+/* Pembatas Vertikal Khusus Desktop */
+.footer__divider {
+    width: 1px;
+    height: 160px; /* Atur kemiripan panjang vertikal */
+    background: rgba(255, 255, 255, 0.1);
+    align-self: center; /* Posisi di tengah secara vertikal */
+    margin: 0 40px; /* Jarak antara kiri dan kanan */
+}
+
+/* 2. Kolom Kanan (Kontak/Sosmed) */
+.footer__right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 60px; /* Gap antar kolom dan baris */
+    width: 100%;
+    max-width: 600px;
+}
+
+.footer__social-col {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.footer__social-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: #e2e8f0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.footer__social-link:hover {
+    color: #ffffff;
+}
+
+.footer__social-icon {
+    width: 32px;
+    height: 32px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.footer__social-link:hover .footer__social-icon {
+    transform: scale(1.1);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* --- BAGIAN BAWAH --- */
+.footer__bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 32px 0;
+    text-align: center;
+}
+
+.footer__copyright {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    color: #cbd5e1;
+    margin: 0;
+}
+
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 900px) {
+    .footer__top {
+        flex-direction: column;
+        gap: 60px;
+    }
+
+    .footer__divider {
+        display: none; /* Sembunyikan garis vertikal di HP */
+    }
+
+    .footer__right {
+        grid-template-columns: 1fr; /* Jadi satu baris memanjang bawah */
+        gap: 24px;
+    }
+}
