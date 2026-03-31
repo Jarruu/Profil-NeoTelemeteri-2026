@@ -57,7 +57,8 @@ router.get("/dashboard", authenticate, authorize(['MARKETING']), ProjectControll
  *                 enum: [Programming, Multimedia, SKJ]
  *               category:
  *                 type: string
- *                 enum: [Web, Mobile]
+ *                 enum: ["Web", "Mobile", "ThreeD", "UI_UX", "VideoEditing", "ProxmoxVE", "Docker", "Nextcloud"]
+
  *               projectLink:
  *                 type: string
  *               creationDate:
@@ -102,7 +103,8 @@ router.post("/", authenticate, authorize(['MARKETING']), upload.single('coverIma
  *                 enum: [Programming, Multimedia, SKJ]
  *               category:
  *                 type: string
- *                 enum: [Web, Mobile]
+ *                 enum: ["Web", "Mobile", "ThreeD", "UI_UX", "VideoEditing", "ProxmoxVE", "Docker", "Nextcloud"]
+
  *               projectLink:
  *                 type: string
  *               creationDate:

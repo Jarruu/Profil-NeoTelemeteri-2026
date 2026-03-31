@@ -1,49 +1,15 @@
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { getPublicProjects } from '../../services/apiService';
 import './PortfolioSection.css';
 
-// TODO: Nanti kalau gambarnya sudah ada, cukup import file gambarnya disini.
-// Contoh: import imageBaktiUnand from '../../assets/bakti-unand.png';
-// Lalu pada bagian "image: '...'", ganti dengan "image: imageBaktiUnand"
-
-const portfolioItems = [
-    { 
-        id: 1, 
-        title: 'UI Website Bakti Unand', 
-        subtitle: 'By UI/ UX Sub-Division', 
-        image: 'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&q=80&w=800'
-    },
-    { 
-        id: 2, 
-        title: 'Website SIPENJARU', 
-        subtitle: 'By Web Programming Sub-Division', 
-        image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800'
-    },
-    { 
-        id: 3, 
-        title: 'Aplikasi My Unand', 
-        subtitle: 'By Mobile Programming Sub-Division', 
-        image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&q=80&w=800'
-    },
-    { 
-        id: 4, 
-        title: 'Aplikasi My Unand', 
-        subtitle: 'By Mobile Programming Sub-Division', 
-        image: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&q=80&w=800'
-    },
-    { 
-        id: 5, 
-        title: 'UI Website Bakti Unand', 
-        subtitle: 'By UI/ UX Sub-Division', 
-        image: 'https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?auto=format&fit=crop&q=80&w=800'
-    },
-    { 
-        id: 6, 
-        title: 'Website SIPENJARU', 
-        subtitle: 'By Web Programming Sub-Division', 
-        image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=800'
-    },
-];
+interface Project {
+    id: string;
+    name: string;
+    division: string;
+    coverImage: string;
+    slug: string;
+}
 
 // Hook reveal: menambah class 'visible' ke elemen saat masuk viewport
 function useReveal(delay = 0) {
@@ -66,16 +32,50 @@ function useReveal(delay = 0) {
     return ref;
 }
 
-const PortfolioSection = () => {
-    const headerRef  = useReveal(0);
-    const card1Ref   = useReveal(100);
-    const card2Ref   = useReveal(200);
-    const card3Ref   = useReveal(300);
-    const card4Ref   = useReveal(400);
-    const card5Ref   = useReveal(500);
-    const card6Ref   = useReveal(600);
+const PortfolioCard = ({ project, index }: { project: Project; index: number }) => {
+    const ref = useReveal(100 * (index % 6)); // Delay based on index (limited to 6 per row)
+    const imageUrl = project.coverImage 
+        ? (project.coverImage.startsWith('http') ? project.coverImage : `http://localhost:3000${project.coverImage}`)
+        : 'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&q=80&w=800';
 
-    const cardRefs = [card1Ref, card2Ref, card3Ref, card4Ref, card5Ref, card6Ref];
+    return (
+        <div
+            key={project.id}
+            className="portfolio__item reveal"
+            ref={ref}
+        >
+            <div className="portfolio__item-img">
+                <img src={imageUrl} alt={project.name} className="portfolio__item-image-asset" />
+                <div className="portfolio__item-overlay"></div>
+            </div>
+            <div className="portfolio__item-info">
+                <h4 className="portfolio__item-title">{project.name}</h4>
+                <span className="portfolio__item-subtitle">By {project.division} Division</span>
+            </div>
+        </div>
+    );
+};
+
+const PortfolioSection = () => {
+    const headerRef = useReveal(0);
+    const [projects, setProjects] = useState<Project[]>([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchProjects = async () => {
+            try {
+                const data = await getPublicProjects();
+                // We only want to show the first 6 projects on the landing page
+                setProjects(data.slice(0, 6));
+            } catch (error) {
+                console.error('Error fetching projects:', error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchProjects();
+    }, []);
 
     return (
         <section className="portfolio" id="portfolio">
@@ -101,22 +101,13 @@ const PortfolioSection = () => {
                 </div>
 
                 <div className="portfolio__grid">
-                    {portfolioItems.map((item, idx) => (
-                        <div
-                            key={item.id}
-                            className="portfolio__item reveal"
-                            ref={cardRefs[idx]}
-                        >
-                            <div className="portfolio__item-img">
-                                <img src={item.image} alt={item.title} className="portfolio__item-image-asset" />
-                                <div className="portfolio__item-overlay"></div>
-                            </div>
-                            <div className="portfolio__item-info">
-                                <h4 className="portfolio__item-title">{item.title}</h4>
-                                <span className="portfolio__item-subtitle">{item.subtitle}</span>
-                            </div>
-                        </div>
-                    ))}
+                    {loading ? (
+                        <p>Loading projects...</p>
+                    ) : (
+                        projects.map((project, idx) => (
+                            <PortfolioCard key={project.id} project={project} index={idx} />
+                        ))
+                    )}
                 </div>
             </div>
         </section>

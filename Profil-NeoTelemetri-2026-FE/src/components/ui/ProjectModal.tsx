@@ -47,23 +47,6 @@ const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
                 <h3 className="proj-modal__section-title">About the Project</h3>
                 <p className="proj-modal__about">{project.about}</p>
 
-                {/* Tech Stack (optional compact row) */}
-                {project.techStack.length > 0 && (
-                    <div className="proj-modal__stack">
-                        {project.techStack.map((t) => (
-                            <div key={t.name} className="proj-modal__stack-item">
-                                <img
-                                    src={t.iconUrl}
-                                    alt={t.name}
-                                    className="proj-modal__stack-icon"
-                                    onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
-                                />
-                                <span className="proj-modal__stack-name">{t.name}</span>
-                            </div>
-                        ))}
-                    </div>
-                )}
-
                 {/* Action buttons */}
                 <div className="proj-modal__actions">
                     {project.websiteUrl && (

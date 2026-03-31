@@ -143,3 +143,16 @@ export const deleteNews = async (id: string) => {
     }
     return res.json();
 };
+
+// Public API
+export const getPublicProjects = async () => {
+    const res = await fetch(`${BASE_URL}/public/projects`);
+    if (!res.ok) throw new Error('Failed to fetch public projects');
+    return res.json();
+};
+
+export const getPublicNews = async () => {
+    const res = await fetch(`${BASE_URL}/public/news`);
+    if (!res.ok) throw new Error('Failed to fetch public news');
+    return res.json();
+};

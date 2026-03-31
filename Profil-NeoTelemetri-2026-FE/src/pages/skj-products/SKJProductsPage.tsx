@@ -1,78 +1,58 @@
+import { useState, useEffect } from 'react';
 import Navbar from '../../components/layout/Navbar';
 import Footer from '../../components/layout/Footer';
 import skjLogo from '../../assets/SKJLogo.png';
 import decor1 from '../../assets/image 7481.png';
 import decor2 from '../../assets/image 7482.png';
 import decor3 from '../../assets/image 7483.png';
-import { useState } from 'react';
 import ProjectModal from '../../components/ui/ProjectModal';
-import { ALL_PROJECTS } from '../project-detail/ProjectDetailPage';
-import type { Project } from '../project-detail/ProjectDetailPage';
+import type { Project as ModalProject } from '../project-detail/ProjectDetailPage';
+import { getPublicProjects } from '../../services/apiService';
 import './SKJProductsPage.css';
 
-const products = [
-    {
-        id: 1,
-        title: 'Network Security System',
-        category: 'Proxmox VE',
-        date: 'Agustus 2025',
-        description: 'Sistem keamanan jaringan terpadu dengan monitoring real-time dan deteksi ancaman otomatis...',
-        image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&q=80&w=800'
-    },
-    {
-        id: 2,
-        title: 'Data Center Management',
-        category: 'Proxmox VE',
-        date: 'Juli 2025',
-        description: 'Platform manajemen data center dengan virtualisasi server dan optimasi resource...',
-        image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&q=80&w=800'
-    },
-    {
-        id: 3,
-        title: 'Cloud Infrastructure',
-        category: 'Docker',
-        date: 'Juni 2025',
-        description: 'Infrastruktur cloud computing dengan skalabilitas tinggi dan keamanan enterprise...',
-        image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&q=80&w=800'
-    },
-    {
-        id: 4,
-        title: 'Network Monitoring Suite',
-        category: 'Docker',
-        date: 'Mei 2025',
-        description: 'Suite monitoring jaringan komprehensif dengan analytics dan reporting otomatis...',
-        image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&q=80&w=800'
-    },
-    {
-        id: 5,
-        title: 'Disaster Recovery System',
-        category: 'Nextcloud',
-        date: 'April 2025',
-        description: 'Sistem backup dan disaster recovery dengan recovery time objective minimal...',
-        image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&q=80&w=800'
-    },
-    {
-        id: 6,
-        title: 'Network Automation Platform',
-        category: 'Nextcloud',
-        date: 'Maret 2025',
-        description: 'Platform otomasi jaringan untuk menghemat waktu dan mengurangi kesalahan manual...',
-        image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&q=80&w=800'
-    }
-];
+interface BackendProject {
+    id: string;
+    name: string;
+    slug: string;
+    description: string;
+    coverImage: string | null;
+    division: 'Programming' | 'Multimedia' | 'SKJ';
+    category: 'ProxmoxVE' | 'Docker' | 'Nextcloud';
+    projectLink: string | null;
+    creationDate: string;
+}
 
 const techStackIcons = [
-    { name: 'Proxmox VE', icon: '🖥️' },
-    { name: 'Docker', icon: '🐳' },
-    { name: 'Nextcloud', icon: '☁️' },
+    { name: 'ProxmoxVE', icon: '🖥️', label: 'Proxmox VE' },
+    { name: 'Docker', icon: '🐳', label: 'Docker' },
+    { name: 'Nextcloud', icon: '☁️', label: 'Nextcloud' },
 ];
 
 const SKJProductsPage = () => {
-    const [activeTab, setActiveTab] = useState('Proxmox VE');
+    const [activeTab, setActiveTab] = useState<'ProxmoxVE' | 'Docker' | 'Nextcloud'>('ProxmoxVE');
     const [currentSlide, setCurrentSlide] = useState(0);
-    const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+    const [selectedProject, setSelectedProject] = useState<ModalProject | null>(null);
+    const [projects, setProjects] = useState<BackendProject[]>([]);
+    const [isLoading, setIsLoading] = useState(true);
 
-    const filteredProducts = products.filter(p => p.category === activeTab);
+    useEffect(() => {
+        const fetchProjects = async () => {
+            try {
+                const res = await getPublicProjects();
+                const data = res.data || res;
+                if (Array.isArray(data)) {
+                    setProjects(data.filter((p: any) => p.division === 'SKJ'));
+                }
+            } catch (error) {
+                console.error('Failed to fetch projects:', error);
+            } finally {
+                setIsLoading(false);
+            }
+        };
+        fetchProjects();
+    }, []);
+
+    const filteredProducts = projects.filter(p => p.category === activeTab);
 
     const handlePrev = () => {
         if (currentSlide > 0) setCurrentSlide(currentSlide - 1);
@@ -80,6 +60,41 @@ const SKJProductsPage = () => {
 
     const handleNext = () => {
         if (currentSlide < filteredProducts.length - 1) setCurrentSlide(currentSlide + 1);
+    };
+
+    const getImageUrl = (path: string | null) => {
+        if (!path) return 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&q=80&w=800';
+        if (path.startsWith('http')) return path;
+        return `http://localhost:3000${path}`;
+    };
+
+    const formatDate = (dateString: string) => {
+        const date = new Date(dateString);
+        return date.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+    };
+
+    const getCategoryLabel = (cat: string) => {
+        switch (cat) {
+            case 'ProxmoxVE': return 'Proxmox VE';
+            case 'Docker': return 'Docker';
+            case 'Nextcloud': return 'Nextcloud';
+            default: return cat;
+        }
+    };
+
+    const openModal = (p: BackendProject) => {
+        const modalProject: ModalProject = {
+            id: p.id,
+            title: p.name,
+            date: formatDate(p.creationDate),
+            category: getCategoryLabel(p.category),
+            coverImage: getImageUrl(p.coverImage),
+            websiteUrl: p.projectLink || undefined,
+            about: p.description,
+            solution: '',
+            techStack: []
+        };
+        setSelectedProject(modalProject);
     };
 
     return (
@@ -133,13 +148,13 @@ const SKJProductsPage = () => {
                         <div className="prog-products-tabs">
                             <h2 className="prog-products-section-title">Infrastructure</h2>
                             <div className="prog-products-tab-list">
-                                {['Proxmox VE', 'Docker', 'Nextcloud'].map(tab => (
+                                {techStackIcons.map(tab => (
                                     <button
-                                        key={tab}
-                                        className={`prog-products-tab ${activeTab === tab ? 'active' : ''}`}
-                                        onClick={() => { setActiveTab(tab); setCurrentSlide(0); }}
+                                        key={tab.name}
+                                        className={`prog-products-tab ${activeTab === tab.name ? 'active' : ''}`}
+                                        onClick={() => { setActiveTab(tab.name as any); setCurrentSlide(0); }}
                                     >
-                                        {tab}
+                                        {tab.label}
                                     </button>
                                 ))}
                             </div>
@@ -147,70 +162,94 @@ const SKJProductsPage = () => {
 
                         {/* Product Carousel */}
                         <div className="prog-products-carousel-container">
-                            <div className="prog-products-carousel-slider">
-                                {filteredProducts.map((product, idx) => {
-                                    const diff = idx - currentSlide;
-                                    const translateX = diff * 880; 
-                                    const scale = diff === 0 ? 1 : 0.85;
-                                    const opacity = diff === 0 ? 1 : 0.4;
-                                    const zIndex = diff === 0 ? 10 : 1;
-                                    const isActive = diff === 0;
+                            {isLoading ? (
+                                <div style={{ height: '500px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white' }}>
+                                    Loading projects...
+                                </div>
+                            ) : filteredProducts.length > 0 ? (
+                                <div className="prog-products-carousel-slider">
+                                    {filteredProducts.map((product, idx) => {
+                                        const diff = idx - currentSlide;
+                                        const translateX = diff * 880; 
+                                        const scale = diff === 0 ? 1 : 0.85;
+                                        const opacity = diff === 0 ? 1 : 0.4;
+                                        const zIndex = diff === 0 ? 10 : 1;
+                                        const isActive = diff === 0;
 
-                                    return (
-                                        <div 
-                                            key={product.id} 
-                                            className={`prog-carousel-card ${isActive ? 'active' : ''}`}
-                                            style={{
-                                                transform: `translate(calc(-50% + ${translateX}px), -50%) scale(${scale})`,
-                                                opacity,
-                                                zIndex,
-                                                pointerEvents: isActive ? 'auto' : 'none'
-                                            }}
-                                        >
-                                            <div className="prog-carousel-card__left">
-                                                <span className="prog-carousel-card__tag">{product.category}</span>
-                                                <h3 className="prog-carousel-card__title">{product.title}</h3>
-                                                <p className="prog-carousel-card__date">{product.date}</p>
-                                                <p className="prog-carousel-card__desc">{product.description}</p>
-                                                <div className="prog-carousel-card__actions">
-                                                    <button className="btn-primary">Download App</button>
-                                                    <button className="btn-link" onClick={() => setSelectedProject(ALL_PROJECTS.find(p => p.id === `skj-${product.id}`) ?? null)}>Learn More</button>
+                                        return (
+                                            <div 
+                                                key={product.id} 
+                                                className={`prog-carousel-card ${isActive ? 'active' : ''}`}
+                                                style={{
+                                                    transform: `translate(calc(-50% + ${translateX}px), -50%) scale(${scale})`,
+                                                    opacity,
+                                                    zIndex,
+                                                    pointerEvents: isActive ? 'auto' : 'none'
+                                                }}
+                                            >
+                                                <div className="prog-carousel-card__left">
+                                                    <span className="prog-carousel-card__tag">{getCategoryLabel(product.category)}</span>
+                                                    <h3 className="prog-carousel-card__title">{product.name}</h3>
+                                                    <p className="prog-carousel-card__date">{formatDate(product.creationDate)}</p>
+                                                    <p className="prog-carousel-card__desc">{product.description}</p>
+                                                    <div className="prog-carousel-card__actions">
+                                                        {product.projectLink && (
+                                                            <a 
+                                                                href={product.projectLink} 
+                                                                target="_blank" 
+                                                                rel="noopener noreferrer" 
+                                                                className="btn-primary"
+                                                                style={{ textDecoration: 'none' }}
+                                                            >
+                                                                View Project
+                                                            </a>
+                                                        )}
+                                                        <button className="btn-link" onClick={() => openModal(product)}>Learn More</button>
+                                                    </div>
+                                                </div>
+                                                <div className="prog-carousel-card__right">
+                                                    <img src={getImageUrl(product.coverImage)} alt={product.name} />
                                                 </div>
                                             </div>
-                                            <div className="prog-carousel-card__right">
-                                                <img src={product.image} alt={product.title} />
-                                            </div>
-                                        </div>
-                                    );
-                                })}
-                            </div>
+                                        );
+                                    })}
+                                </div>
+                            ) : (
+                                <div style={{ height: '500px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white' }}>
+                                    No projects found for this category.
+                                </div>
+                            )}
 
                             {/* Carousel Controls */}
-                            <button 
-                                className="carousel-nav-btn carousel-nav-btn--prev"
-                                onClick={handlePrev}
-                                disabled={currentSlide === 0}
-                            >
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                            </button>
-                            <button 
-                                className="carousel-nav-btn carousel-nav-btn--next"
-                                onClick={handleNext}
-                                disabled={currentSlide === filteredProducts.length - 1}
-                            >
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                            </button>
-                            
-                            {/* Pagination Pill Indicators */}
-                            <div className="carousel-pill-indicators">
-                                {filteredProducts.map((_, i) => (
-                                    <button
-                                        key={i}
-                                        className={`pill-indicator ${currentSlide === i ? 'active' : ''}`}
-                                        onClick={() => setCurrentSlide(i)}
-                                    />
-                                ))}
-                            </div>
+                            {filteredProducts.length > 0 && (
+                                <>
+                                    <button 
+                                        className="carousel-nav-btn carousel-nav-btn--prev"
+                                        onClick={handlePrev}
+                                        disabled={currentSlide === 0}
+                                    >
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                                    </button>
+                                    <button 
+                                        className="carousel-nav-btn carousel-nav-btn--next"
+                                        onClick={handleNext}
+                                        disabled={currentSlide === filteredProducts.length - 1}
+                                    >
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                    </button>
+                                    
+                                    {/* Pagination Pill Indicators */}
+                                    <div className="carousel-pill-indicators">
+                                        {filteredProducts.map((_, i) => (
+                                            <button
+                                                key={i}
+                                                className={`pill-indicator ${currentSlide === i ? 'active' : ''}`}
+                                                onClick={() => setCurrentSlide(i)}
+                                            />
+                                        ))}
+                                    </div>
+                                </>
+                            )}
                         </div>
                     </div>
                 </section>
@@ -226,7 +265,7 @@ const SKJProductsPage = () => {
                                 {[...techStackIcons, ...techStackIcons, ...techStackIcons, ...techStackIcons].map((tech, idx) => (
                                     <div key={`${tech.name}-${idx}`} className="tech-stack-item">
                                         <div className="tech-stack-icon">{tech.icon}</div>
-                                        <p className="tech-stack-name">{tech.name}</p>
+                                        <p className="tech-stack-name">{tech.label}</p>
                                     </div>
                                 ))}
                             </div>

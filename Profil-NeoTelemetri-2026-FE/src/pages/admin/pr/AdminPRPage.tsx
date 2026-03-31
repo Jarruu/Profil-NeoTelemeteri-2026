@@ -47,6 +47,7 @@ const AdminPRPage: React.FC = () => {
     content: '',
   });
   const [coverFile, setCoverFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -96,8 +97,17 @@ const AdminPRPage: React.FC = () => {
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
-      setCoverFile(e.target.files[0]);
+      const file = e.target.files[0];
+      setCoverFile(file);
+      setPreviewUrl(URL.createObjectURL(file));
     }
+  };
+
+  const removeFile = () => {
+    setCoverFile(null);
+    setPreviewUrl(null);
+    const input = document.getElementById('coverUpload') as HTMLInputElement;
+    if (input) input.value = '';
   };
 
   const handlePublish = async (e: React.FormEvent) => {
@@ -136,6 +146,7 @@ const AdminPRPage: React.FC = () => {
       content: '',
     });
     setCoverFile(null);
+    setPreviewUrl(null);
     setEditingNews(null);
   };
 
@@ -163,6 +174,9 @@ const AdminPRPage: React.FC = () => {
 
   const handleEditClick = (item: News) => {
     setEditingNews(item);
+    if (item.coverImage) {
+      setPreviewUrl(item.coverImage.startsWith('http') ? item.coverImage : `http://localhost:3000${item.coverImage}`);
+    }
     setFormData({
       title: item.title,
       shortDescription: item.shortDescription,
@@ -529,15 +543,44 @@ const AdminPRPage: React.FC = () => {
                   <textarea name="content" value={formData.content} onChange={handleInputChange} placeholder="write the news here..." className="rte-textarea" rows={10} required></textarea>
                 </div>
 
-                <div className="upload-dropzone">
-                  <div className="upload-content">
-                    <h4>{activeTab === 'add' ? 'Upload News Cover' : 'Update News Cover'}</h4>
-                    <p>{coverFile ? `Selected: ${coverFile.name}` : 'Drag and drop or click to upload'}</p>
-                    <input type="file" id="coverUpload" accept="image/*" onChange={handleFileChange} style={{ display: 'none' }} />
-                    <button type="button" className="upload-btn" onClick={() => document.getElementById('coverUpload')?.click()}>
-                      {coverFile ? 'Change Image' : 'Upload'}
-                    </button>
-                  </div>
+                <div className="upload-dropzone" style={{ position: 'relative' }}>
+                  {previewUrl ? (
+                    <div className="preview-container" style={{ width: '100%', height: '100%', position: 'relative' }}>
+                      <img src={previewUrl} alt="Preview" style={{ width: '100%', height: '200px', objectFit: 'cover', borderRadius: '8px' }} />
+                      <button 
+                        type="button" 
+                        onClick={removeFile}
+                        style={{
+                          position: 'absolute',
+                          top: '10px',
+                          right: '10px',
+                          background: 'rgba(255, 0, 0, 0.7)',
+                          color: 'white',
+                          border: 'none',
+                          borderRadius: '50%',
+                          width: '24px',
+                          height: '24px',
+                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          fontWeight: 'bold'
+                        }}
+                      >
+                        ×
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="upload-content">
+                      <h4>{activeTab === 'add' ? 'Upload News Cover' : 'Update News Cover'}</h4>
+                      <p>Drag and drop or click to upload</p>
+                      <input type="file" id="coverUpload" accept="image/*" onChange={handleFileChange} style={{ display: 'none' }} />
+                      <button type="button" className="upload-btn" onClick={() => document.getElementById('coverUpload')?.click()}>
+                        Upload
+                      </button>
+                    </div>
+                  )}
+                  <input type="file" id="coverUpload" accept="image/*" onChange={handleFileChange} style={{ display: 'none' }} />
                 </div>
               </div>
 

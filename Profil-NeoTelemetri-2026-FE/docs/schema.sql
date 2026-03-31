@@ -1,7 +1,7 @@
 -- Create Enums
 CREATE TYPE "Role" AS ENUM ('MARKETING', 'PR');
 CREATE TYPE "Division" AS ENUM ('Programming', 'Multimedia', 'SKJ');
-CREATE TYPE "Category" AS ENUM ('Web', 'Mobile');
+CREATE TYPE "Category" AS ENUM ('Web', 'Mobile', 'ThreeD', 'UI_UX', 'VideoEditing', 'ProxmoxVE', 'Docker', 'Nextcloud');
 
 -- CreateTable: Admin
 CREATE TABLE "Admin" (

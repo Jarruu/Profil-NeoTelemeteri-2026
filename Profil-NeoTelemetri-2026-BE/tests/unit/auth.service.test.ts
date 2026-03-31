@@ -14,7 +14,7 @@ describe('AuthService', () => {
       updatedAt: new Date(),
     };
 
-    prismaMock.admin.findUnique.mockResolvedValue(mockAdmin);
+    prismaMock.admin.findFirst.mockResolvedValue(mockAdmin);
 
     const result = await AuthService.login('admin', 'password123');
 
@@ -34,9 +34,9 @@ describe('AuthService', () => {
       updatedAt: new Date(),
     };
 
-    prismaMock.admin.findUnique.mockResolvedValue(mockAdmin);
+    prismaMock.admin.findFirst.mockResolvedValue(mockAdmin);
 
     await expect(AuthService.login('admin', 'wrongpassword'))
-      .rejects.toThrow('Invalid username or password');
+      .rejects.toThrow('Invalid username, email, or password');
   });
 });

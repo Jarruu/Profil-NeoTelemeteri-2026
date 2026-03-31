@@ -149,8 +149,9 @@ export class ProjectController {
    *                 example: Programming
    *               category:
    *                 type: string
-   *                 enum: ["Web", "Mobile"]
+   *                 enum: ["Web", "Mobile", "ThreeD", "UI_UX", "VideoEditing", "ProxmoxVE", "Docker", "Nextcloud"]
    *                 example: Web
+
    *               projectLink:
    *                 type: string
    *                 format: uri

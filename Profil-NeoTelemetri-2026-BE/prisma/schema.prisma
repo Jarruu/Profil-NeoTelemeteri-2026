@@ -26,6 +26,12 @@ enum Division {
 enum Category {
   Web
   Mobile
+  ThreeD
+  UI_UX
+  VideoEditing
+  ProxmoxVE
+  Docker
+  Nextcloud
 }
 
 model Project {

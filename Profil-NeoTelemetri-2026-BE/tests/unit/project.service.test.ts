@@ -6,8 +6,8 @@ describe('ProjectService', () => {
     const mockData = {
       name: 'Test Project',
       description: 'Test Description',
-      division: 'Programming' as const,
-      category: 'Web' as const,
+      division: 'Multimedia' as const,
+      category: 'ThreeD' as const,
       projectLink: 'https://test.com',
       creationDate: new Date(),
     };

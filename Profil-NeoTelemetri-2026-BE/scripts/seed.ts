@@ -49,7 +49,7 @@ async function main() {
       slug: 'marketing-portfolio-app',
       description: 'A mobile application for showcasing marketing achievements and case studies.',
       division: 'Multimedia' as const,
-      category: 'Mobile' as const,
+      category: 'UI_UX' as const,
       projectLink: 'https://play.google.com/store',
       creationDate: new Date('2024-02-10'),
       coverImage: 'https://res.cloudinary.com/demo/image/upload/v1312461204/sample.jpg'
@@ -59,7 +59,7 @@ async function main() {
       slug: 'campus-network-security',
       description: 'Implementation of high-speed Wi-Fi 6 across the entire campus and modernization of server racks.',
       division: 'SKJ' as const,
-      category: 'Web' as const,
+      category: 'ProxmoxVE' as const,
       projectLink: 'https://neotelemetri.com/skj',
       creationDate: new Date('2024-03-05'),
       coverImage: 'https://res.cloudinary.com/demo/image/upload/v1312461204/sample.jpg'

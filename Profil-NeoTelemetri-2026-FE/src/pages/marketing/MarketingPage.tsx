@@ -3,12 +3,21 @@ import Footer from '../../components/layout/Footer';
 import useScrollReveal from '../../hooks/useScrollReveal';
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import frameProductsImage from '../../assets/Frame 2121454319.png';
-import simsapras from '../../assets/simsapras 1.png';
+import { getPublicProjects } from '../../services/apiService';
 import decor1 from '../../assets/image 7481.png';
 import decor2 from '../../assets/image 7482.png';
 import decor3 from '../../assets/image 7483.png';
 import './MarketingPage.css';
+
+interface Project {
+    id: string;
+    name: string;
+    description: string;
+    division: string;
+    category: string;
+    coverImage: string | null;
+    slug: string;
+}
 
 // --- ProductDropdown component placed before MarketingPage to avoid hoisting issues ---
 const ProductDropdown = () => {
@@ -66,6 +75,8 @@ const MarketingPage = () => {
     const clientsArchRef = useScrollReveal();
 
     const [headerWordIdx, setHeaderWordIdx] = useState(0);
+    const [projects, setProjects] = useState<Project[]>([]);
+    const [loading, setLoading] = useState(true);
     
     useEffect(() => {
         const interval = setInterval(() => {
@@ -73,6 +84,28 @@ const MarketingPage = () => {
         }, 3000);
         return () => clearInterval(interval);
     }, []);
+
+    useEffect(() => {
+        const fetchProjects = async () => {
+            try {
+                const data = await getPublicProjects();
+                setProjects(data);
+            } catch (error) {
+                console.error('Error fetching projects:', error);
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchProjects();
+    }, []);
+
+    const featuredProjects = projects.slice(0, 3);
+    const lineupProjects = projects; // Show all projects in the lineup
+
+    const getImageUrl = (imagePath: string | null) => {
+        if (!imagePath) return 'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&q=80&w=1200';
+        return imagePath.startsWith('http') ? imagePath : `http://localhost:3000${imagePath}`;
+    };
 
     return (
         <div className="marketing-page-wrapper">
@@ -114,12 +147,12 @@ const MarketingPage = () => {
                 >
                     <div className="container marketing-stats__container">
                         <div className="stat-item">
-                            <h3 className="stat-item__number">20+</h3>
+                            <h3 className="stat-item__number">{projects.length}+</h3>
                             <p className="stat-item__title">Projects Delivered</p>
                             <p className="stat-item__desc">Transforming complex ideas into functional and high quality digital solutions.</p>
                         </div>
                         <div className="stat-item">
-                            <h3 className="stat-item__number">100+</h3>
+                            <h3 className="stat-item__number">40</h3>
                             <p className="stat-item__title">Tech Visionaries</p>
                             <p className="stat-item__desc">Empowering a collaborative community to lead the future of technology.</p>
                         </div>
@@ -152,32 +185,19 @@ const MarketingPage = () => {
                             className="marketing-featured__accordion reveal-up"
                             ref={featShowcaseRef as React.RefObject<HTMLDivElement>}
                         >
-                            {/* Kartu 1 (SiMaPras) */}
-                            <div className="accordion-card active">
-                                <img src={simsapras} alt="SiMaPras Web" />
-                                <div className="accordion-card__content">
-                                    <h3>SiMaPras Web</h3>
-                                    <p>Sistem Informasi Manajemen Peminjaman Fasilitas</p>
-                                </div>
-                            </div>
-
-                            {/* Kartu 2 (Mobile Mockup 1) */}
-                            <div className="accordion-card">
-                                <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&q=80&w=1200" alt="Digital Resources" />
-                                <div className="accordion-card__content">
-                                    <h3>Digital Solutions</h3>
-                                    <p>Mobile Application Interfaces</p>
-                                </div>
-                            </div>
-                            
-                            {/* Kartu 3 (Mobile Mockup 2 / Text) */}
-                            <div className="accordion-card">
-                                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=1200" alt="Tech Detail" />
-                                <div className="accordion-card__content">
-                                    <h3>Neo Telemetri Platform</h3>
-                                    <p>Empowering the Future Innovation</p>
-                                </div>
-                            </div>
+                            {loading ? (
+                                <p style={{ color: 'white' }}>Loading showcase...</p>
+                            ) : (
+                                featuredProjects.map((project, idx) => (
+                                    <div key={project.id} className={`accordion-card ${idx === 0 ? 'active' : ''}`}>
+                                        <img src={getImageUrl(project.coverImage)} alt={project.name} />
+                                        <div className="accordion-card__content">
+                                            <h3>{project.name}</h3>
+                                            <p>By {project.division} Division</p>
+                                        </div>
+                                    </div>
+                                ))
+                            )}
                         </div>
                     </div>
                 </section>
@@ -196,16 +216,31 @@ const MarketingPage = () => {
                             </div>
                             
                             {/* Dropdown 'See more' */}
-                            {/* Dropdown implemented with React state */}
                             <ProductDropdown />
                         </div>
 
                         <div 
                             className="marketing-products__grid reveal-up"
                             ref={prodGridRef as React.RefObject<HTMLDivElement>}
-                            style={{ display: 'block' }}
                         >
-                            <img src={frameProductsImage} alt="Neo Telemetri Products Lineup" style={{ width: '100%', height: 'auto', borderRadius: '16px' }} />
+                            {loading ? (
+                                <p style={{ color: 'white' }}>Loading products...</p>
+                            ) : (
+                                <div className="marketing-products__cards">
+                                    {lineupProjects.map((project) => (
+                                        <div key={project.id} className="portfolio__item">
+                                            <div className="portfolio__item-img">
+                                                <img src={getImageUrl(project.coverImage)} alt={project.name} className="portfolio__item-image-asset" />
+                                                <div className="portfolio__item-overlay"></div>
+                                            </div>
+                                            <div className="portfolio__item-info">
+                                                <h4 className="portfolio__item-title">{project.name}</h4>
+                                                <span className="portfolio__item-subtitle">By {project.division} Division</span>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
                         </div>
                     </div>
                 </section>

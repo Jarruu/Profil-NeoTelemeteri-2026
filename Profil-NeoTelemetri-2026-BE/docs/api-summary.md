@@ -54,7 +54,10 @@ Dokumen ini berisi daftar endpoint API yang tersedia untuk backend Profil Neo Te
   - `name`: string (required)
   - `description`: string (required)
   - `division`: "Programming" | "Multimedia" | "SKJ" (required)
-  - `category`: "Web" | "Mobile" (required)
+  - `category`:
+    - **Programming:** "Web", "Mobile"
+    - **Multimedia:** "ThreeD", "UI_UX", "VideoEditing"
+    - **SKJ:** "ProxmoxVE", "Docker", "Nextcloud"
   - `projectLink`: string (url, optional)
   - `creationDate`: date string (ISO 8601, required)
   - `coverImage`: file (image, optional)

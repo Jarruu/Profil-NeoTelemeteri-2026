@@ -170,7 +170,7 @@ export const ALL_PROJECTS: Project[] = [
         id: 'mmd-6',
         title: 'Video Editing & Post Production',
         date: 'Maret 2025',
-        category: 'Video',
+        category: 'Video Editing',
         coverImage: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&q=80&w=1400',
         about: 'Lorem ipsum dolor sit amet consectetur.',
         solution: 'Lorem ipsum dolor sit amet consectetur.',
