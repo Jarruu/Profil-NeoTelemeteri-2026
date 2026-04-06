@@ -167,16 +167,17 @@
 .navbar__mobile {
     display: none;
     flex-direction: column;
-    padding: 12px 24px 20px;
+    padding: 0 24px;
     background: rgba(10, 14, 26, 0.97);
     border-top: 1px solid rgba(255, 255, 255, 0.06);
     overflow: hidden;
     max-height: 0;
-    transition: max-height 0.3s ease;
+    transition: max-height 0.35s ease, padding 0.35s ease;
 }
 
 .navbar__mobile--open {
-    max-height: 300px;
+    max-height: 400px;
+    padding: 12px 24px 20px;
 }
 
 .navbar__mobile-link {
@@ -197,6 +198,29 @@
 
 .navbar__mobile-link:hover {
     color: #f1f5f9;
+}
+
+/* Mobile switch button (marketing ↔ home) */
+.navbar__mobile-switch-btn {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 11px 0;
+    background: rgba(59, 91, 219, 0.15);
+    border: 1px solid rgba(59, 91, 219, 0.4);
+    border-radius: 10px;
+    color: #a5b4fc;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.navbar__mobile-switch-btn:hover {
+    background: rgba(59, 91, 219, 0.3);
+    color: #ffffff;
 }
 
 /* ── Responsive ── */

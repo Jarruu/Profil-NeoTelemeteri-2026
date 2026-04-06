@@ -155,7 +155,24 @@ const Navbar = () => {
             {link.label}
           </button>
         ))}
+        {/* Switch button: marketing ↔ home */}
+        {!isMarketingView ? (
+          <button
+            className="navbar__mobile-switch-btn"
+            onClick={() => handleNavClick('/marketing')}
+          >
+            Ke Halaman Marketing →
+          </button>
+        ) : (
+          <button
+            className="navbar__mobile-switch-btn"
+            onClick={goHome}
+          >
+            ← Ke Halaman Utama
+          </button>
+        )}
       </div>
+
     </nav>
   );
 };

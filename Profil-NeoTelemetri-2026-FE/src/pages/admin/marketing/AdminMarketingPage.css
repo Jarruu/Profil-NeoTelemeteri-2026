@@ -735,7 +735,7 @@ body {
   display: flex;
   flex-direction: column;
   height: 100%;
-  max-width: 900px;
+  width: 100%;
 }
 
 .add-project-card {

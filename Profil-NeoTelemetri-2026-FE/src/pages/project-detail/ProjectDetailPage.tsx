@@ -1,4 +1,5 @@
 import { useParams, useNavigate } from 'react-router-dom';
+import useScrollReveal from '../../hooks/useScrollReveal';
 import Navbar from '../../components/layout/Navbar';
 import Footer from '../../components/layout/Footer';
 import './ProjectDetailPage.css';
@@ -262,6 +263,12 @@ const ProjectDetailPage = () => {
     const { projectId } = useParams<{ projectId: string }>();
     const navigate = useNavigate();
 
+    const coverRef = useScrollReveal();
+    const headerRef = useScrollReveal();
+    const aboutRef = useScrollReveal();
+    const solutionRef = useScrollReveal();
+    const techRef = useScrollReveal();
+
     const project = ALL_PROJECTS.find(p => p.id === projectId);
 
     if (!project) {
@@ -294,12 +301,12 @@ const ProjectDetailPage = () => {
                     </button>
 
                     {/* Cover Image */}
-                    <div className="proj-detail-cover">
+                    <div className="proj-detail-cover reveal" ref={coverRef as React.RefObject<HTMLDivElement>}>
                         <img src={project.coverImage} alt={project.title} className="proj-detail-cover__img" />
                     </div>
 
                     {/* Title block */}
-                    <div className="proj-detail-header">
+                    <div className="proj-detail-header reveal" ref={headerRef as React.RefObject<HTMLDivElement>}>
                         <div className="proj-detail-header__left">
                             <h1 className="proj-detail-title">{project.title}</h1>
                             <p className="proj-detail-date">{project.date}</p>
@@ -324,7 +331,7 @@ const ProjectDetailPage = () => {
                     {/* Content Body */}
                     <div className="proj-detail-body">
                         {/* About the Project */}
-                        <section className="proj-detail-section">
+                        <section className="proj-detail-section reveal" ref={aboutRef as React.RefObject<HTMLElement>}>
                             <div className="proj-detail-section__bg-grid" />
                             <div className="proj-detail-section__content">
                                 <h2 className="proj-detail-section-title">About the Project</h2>
@@ -333,7 +340,7 @@ const ProjectDetailPage = () => {
                         </section>
 
                         {/* The Solution */}
-                        <section className="proj-detail-section">
+                        <section className="proj-detail-section reveal" ref={solutionRef as React.RefObject<HTMLElement>}>
                             <div className="proj-detail-section__bg-grid" />
                             <div className="proj-detail-section__content">
                                 <h2 className="proj-detail-section-title">The Solution</h2>
@@ -342,7 +349,7 @@ const ProjectDetailPage = () => {
                         </section>
 
                         {/* Tech Stack */}
-                        <section className="proj-detail-techstack">
+                        <section className="proj-detail-techstack reveal" ref={techRef as React.RefObject<HTMLElement>}>
                             <h2 className="proj-detail-section-title">Tech Stack</h2>
                             <div className="proj-detail-techstack__grid">
                                 {project.techStack.map((tech) => (

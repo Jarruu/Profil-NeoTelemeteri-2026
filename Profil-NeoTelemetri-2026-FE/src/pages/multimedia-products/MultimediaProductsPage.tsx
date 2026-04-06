@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import useScrollReveal from '../../hooks/useScrollReveal';
 import Navbar from '../../components/layout/Navbar';
 import Footer from '../../components/layout/Footer';
 import mmdLogo from '../../assets/MMDLogo.png';
@@ -34,6 +35,11 @@ const MultimediaProductsPage = () => {
     const [selectedProject, setSelectedProject] = useState<ModalProject | null>(null);
     const [projects, setProjects] = useState<BackendProject[]>([]);
     const [isLoading, setIsLoading] = useState(true);
+
+    const heroRef = useScrollReveal();
+    const productsRef = useScrollReveal();
+    const techstackRef = useScrollReveal();
+    const ctaRef = useScrollReveal();
 
     useEffect(() => {
         const fetchProjects = async () => {
@@ -108,7 +114,7 @@ const MultimediaProductsPage = () => {
                     <div className="prog-products-hero__bg-grid" />
                     
                     <div className="container prog-products-hero__container">
-                        <div className="prog-products-hero__content">
+                        <div className="prog-products-hero__content reveal" ref={heroRef as React.RefObject<HTMLDivElement>}>
                             <h1 className="prog-products-hero__title">
                                 Explore Our <br />
                                 <span className="prog-products-hero__highlight">Multimedia & Design Product</span>
@@ -142,7 +148,7 @@ const MultimediaProductsPage = () => {
                 </section>
 
                 {/* Products Section */}
-                <section className="prog-products-section">
+                <section className="prog-products-section reveal" ref={productsRef as React.RefObject<HTMLElement>}>
                     <div className="container">
                         {/* Category Tabs */}
                         <div className="prog-products-tabs">
@@ -255,7 +261,7 @@ const MultimediaProductsPage = () => {
                 </section>
 
                 {/* Media Section */}
-                <section className="prog-products-techstack">
+                <section className="prog-products-techstack reveal" ref={techstackRef as React.RefObject<HTMLElement>}>
                     <div className="container">
                         <h2 className="prog-products-section-title text-center">Media</h2>
                         <p className="prog-products-section-subtitle text-center">Discover the creative mediums that drive our visual innovation</p>
@@ -274,7 +280,7 @@ const MultimediaProductsPage = () => {
                 </section>
 
                 {/* CTA Banner */}
-                <section className="prog-products-cta">
+                <section className="prog-products-cta reveal" ref={ctaRef as React.RefObject<HTMLElement>}>
                     <div className="container">
                         <div className="prog-products-cta__container">
                             <div className="prog-products-cta__decor">
