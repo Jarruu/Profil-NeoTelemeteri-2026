@@ -23,10 +23,21 @@ interface BackendProject {
     creationDate: string;
 }
 
-const mediaIcons = [
-    { name: 'ThreeD', icon: '🧊', label: '3D' },
-    { name: 'UI_UX', icon: '🎨', label: 'UI / UX' },
-    { name: 'VideoEditing', icon: '🎬', label: 'Video Editing' },
+const multimediaTools = [
+    { name: 'Figma', iconUrl: 'https://cdn.simpleicons.org/figma' },
+    { name: 'Adobe Illustrator', iconUrl: 'https://cdn.simpleicons.org/adobeillustrator' },
+    { name: 'Adobe Photoshop', iconUrl: 'https://cdn.simpleicons.org/adobephotoshop' },
+    { name: 'Adobe Premiere Pro', iconUrl: 'https://cdn.simpleicons.org/adobepremierepro' },
+    { name: 'Adobe After Effects', iconUrl: 'https://cdn.simpleicons.org/adobeaftereffects' },
+    { name: 'Blender', iconUrl: 'https://cdn.simpleicons.org/blender' },
+    { name: 'Adobe Lightroom', iconUrl: 'https://cdn.simpleicons.org/adobelightroom' },
+    { name: 'Canva', iconUrl: 'https://cdn.simpleicons.org/canva' },
+];
+
+const mediaTabs = [
+    { name: 'ThreeD', label: '3D' },
+    { name: 'UI_UX', label: 'UI / UX' },
+    { name: 'VideoEditing', label: 'Video Editing' },
 ];
 
 const MultimediaProductsPage = () => {
@@ -154,7 +165,7 @@ const MultimediaProductsPage = () => {
                         <div className="prog-products-tabs">
                             <h2 className="prog-products-section-title">Design</h2>
                             <div className="prog-products-tab-list">
-                                {mediaIcons.map(tab => (
+                                {mediaTabs.map(tab => (
                                     <button
                                         key={tab.name}
                                         className={`prog-products-tab ${activeTab === tab.name ? 'active' : ''}`}
@@ -268,10 +279,12 @@ const MultimediaProductsPage = () => {
                         
                         <div className="tech-stack-wrapper">
                             <div className="tech-stack-grid">
-                                {[...mediaIcons, ...mediaIcons, ...mediaIcons, ...mediaIcons].map((tech, idx) => (
+                                {[...multimediaTools, ...multimediaTools].map((tech, idx) => (
                                     <div key={`${tech.name}-${idx}`} className="tech-stack-item">
-                                        <div className="tech-stack-icon">{tech.icon}</div>
-                                        <p className="tech-stack-name">{tech.label}</p>
+                                        <div className="tech-stack-icon">
+                                            <img src={tech.iconUrl} alt={tech.name} style={{ width: '48px', height: '48px', objectFit: 'contain' }} />
+                                        </div>
+                                        <p className="tech-stack-name">{tech.name}</p>
                                     </div>
                                 ))}
                             </div>

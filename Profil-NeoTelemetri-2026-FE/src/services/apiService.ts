@@ -93,6 +93,8 @@ export const deleteProject = async (id: string) => {
         const data = await res.json();
         throw new Error(data.message || 'Failed to delete project');
     }
+    // For 204 No Content, we don't call res.json()
+    if (res.status === 204) return null;
     return res.json();
 };
 
@@ -141,6 +143,8 @@ export const deleteNews = async (id: string) => {
         const data = await res.json();
         throw new Error(data.message || 'Failed to delete news');
     }
+    // For 204 No Content, we don't call res.json()
+    if (res.status === 204) return null;
     return res.json();
 };
 

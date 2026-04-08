@@ -24,9 +24,20 @@ interface BackendProject {
 }
 
 const techStackIcons = [
-    { name: 'ProxmoxVE', icon: '🖥️', label: 'Proxmox VE' },
-    { name: 'Docker', icon: '🐳', label: 'Docker' },
-    { name: 'Nextcloud', icon: '☁️', label: 'Nextcloud' },
+    { name: 'Proxmox VE', iconUrl: 'https://cdn.worldvectorlogo.com/logos/proxmox.svg' },
+    { name: 'Docker', iconUrl: 'https://cdn.worldvectorlogo.com/logos/docker.svg' },
+    { name: 'Nextcloud', iconUrl: 'https://cdn.worldvectorlogo.com/logos/nextcloud.svg' },
+    { name: 'Ubuntu', iconUrl: 'https://cdn.worldvectorlogo.com/logos/ubuntu-4.svg' },
+    { name: 'Debian', iconUrl: 'https://cdn.worldvectorlogo.com/logos/debian.svg' },
+    { name: 'MikroTik', iconUrl: 'https://cdn.worldvectorlogo.com/logos/mikrotik.svg' },
+    { name: 'Cisco', iconUrl: 'https://cdn.worldvectorlogo.com/logos/cisco-2.svg' },
+    { name: 'Nginx', iconUrl: 'https://cdn.worldvectorlogo.com/logos/nginx-1.svg' },
+];
+
+const skjTabs = [
+    { name: 'ProxmoxVE', label: 'Proxmox VE' },
+    { name: 'Docker', label: 'Docker' },
+    { name: 'Nextcloud', label: 'Nextcloud' },
 ];
 
 const SKJProductsPage = () => {
@@ -154,7 +165,7 @@ const SKJProductsPage = () => {
                         <div className="prog-products-tabs">
                             <h2 className="prog-products-section-title">Infrastructure</h2>
                             <div className="prog-products-tab-list">
-                                {techStackIcons.map(tab => (
+                                {skjTabs.map(tab => (
                                     <button
                                         key={tab.name}
                                         className={`prog-products-tab ${activeTab === tab.name ? 'active' : ''}`}
@@ -268,10 +279,12 @@ const SKJProductsPage = () => {
                         
                         <div className="tech-stack-wrapper">
                             <div className="tech-stack-grid">
-                                {[...techStackIcons, ...techStackIcons, ...techStackIcons, ...techStackIcons].map((tech, idx) => (
+                                {[...techStackIcons, ...techStackIcons].map((tech, idx) => (
                                     <div key={`${tech.name}-${idx}`} className="tech-stack-item">
-                                        <div className="tech-stack-icon">{tech.icon}</div>
-                                        <p className="tech-stack-name">{tech.label}</p>
+                                        <div className="tech-stack-icon">
+                                            <img src={tech.iconUrl} alt={tech.name} style={{ width: '48px', height: '48px', objectFit: 'contain' }} />
+                                        </div>
+                                        <p className="tech-stack-name">{tech.name}</p>
                                     </div>
                                 ))}
                             </div>

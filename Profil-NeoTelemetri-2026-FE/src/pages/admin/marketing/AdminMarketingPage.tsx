@@ -40,6 +40,7 @@ const AdminMarketingPage: React.FC = () => {
 
   // Filter & Pagination states
   const [filterDivision, setFilterDivision] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
 
@@ -293,9 +294,12 @@ const AdminMarketingPage: React.FC = () => {
   };
 
   // Logic for filtering and pagination
-  const filteredProjects = projects.filter(project => {
-    if (filterDivision === 'All') return true;
-    return project.division === filterDivision;
+  const filteredProjects = projects.filter((project) => {
+    const matchesDivision = filterDivision === 'All' || project.division === filterDivision;
+    const matchesSearch = project.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                          project.description.toLowerCase().includes(searchQuery.toLowerCase());
+    
+    return matchesDivision && matchesSearch;
   });
 
   const totalPages = Math.ceil(filteredProjects.length / itemsPerPage);
@@ -531,9 +535,12 @@ const AdminMarketingPage: React.FC = () => {
               <div className="catalogue-header">
                 <div className="catalogue-header-text">
                   <h1>Project Catalog</h1>
-                  <p>Rekap project yang pernah dikerjakan</p>
+                  <p>Menampilkan total <strong>{filteredProjects.length}</strong> project</p>
                 </div>
-                <button className="add-project-btn" onClick={() => { resetForm(); setActiveTab('add'); }}>Add New Project</button>
+                <button className="add-project-btn" onClick={() => { resetForm(); setActiveTab('add'); }}>
+                  <svg style={{width:'18px', height:'18px', marginRight:'8px'}} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  Add Project
+                </button>
               </div>
 
               <div className="catalogue-filters">
@@ -550,7 +557,15 @@ const AdminMarketingPage: React.FC = () => {
                 </div>
                 <div className="search-bar">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                  <input type="text" placeholder="Cari project..." />
+                  <input 
+                    type="text" 
+                    placeholder="Cari project..." 
+                    value={searchQuery}
+                    onChange={(e) => {
+                      setSearchQuery(e.target.value);
+                      setCurrentPage(1);
+                    }}
+                  />
                 </div>
               </div>
 
@@ -558,63 +573,103 @@ const AdminMarketingPage: React.FC = () => {
                 <table className="catalogue-table">
                   <thead>
                     <tr>
-                      <th>NO</th>
-                      <th>PROJECT NAME</th>
-                      <th>DIVISION</th>
-                      <th>CREATED DATE</th>
-                      <th>ACTIONS</th>
+                      <th style={{width: '60px'}}>#</th>
+                      <th>NAMA PROJECT</th>
+                      <th>DIVISI</th>
+                      <th>TANGGAL RILIS</th>
+                      <th style={{width: '120px', textAlign: 'center'}}>AKSI</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {currentProjects.length > 0 ? currentProjects.map((project, index) => (
-                      <tr key={project.id}>
-                        <td>{indexOfFirstItem + index + 1}</td>
-                        <td className="font-medium">{project.name}</td>
-                        <td><span className={`pill ${getPillClass(project.division)}`}>{project.division}</span></td>
-                        <td>{new Date(project.creationDate).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })}</td>
-                        <td>
-                          <div className="action-buttons">
-                            <button className="btn-edit" onClick={() => handleEditClick(project)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></button>
-                            <button className="btn-delete" onClick={() => handleDeleteClick(project.id)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
+                    {currentProjects.length > 0 ? (
+                      currentProjects.map((project, index) => (
+                        <tr key={project.id}>
+                          <td>{indexOfFirstItem + index + 1}</td>
+                          <td className="font-medium">{project.name}</td>
+                          <td>
+                            <span className={`pill ${getPillClass(project.division)}`}>
+                              {project.division}
+                            </span>
+                          </td>
+                          <td>
+                            {new Date(project.creationDate).toLocaleDateString('id-ID', { 
+                              day: '2-digit', 
+                              month: 'long', 
+                              year: 'numeric' 
+                            })}
+                          </td>
+                          <td>
+                            <div className="action-buttons" style={{justifyContent: 'center'}}>
+                              <button 
+                                className="btn-edit" 
+                                title="Edit"
+                                onClick={() => handleEditClick(project)}
+                              >
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                              </button>
+                              <button 
+                                className="btn-delete" 
+                                title="Hapus"
+                                onClick={() => handleDeleteClick(project.id)}
+                              >
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))
+                    ) : (
+                      <tr>
+                        <td colSpan={5} style={{ textAlign: 'center', padding: '4rem 2rem' }}>
+                          <div style={{color: '#94a3b8', fontSize: '0.95rem'}}>
+                            <svg style={{width: '48px', height: '48px', margin: '0 auto 1rem', opacity: 0.2}} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                            Tidak ada project yang sesuai dengan filter/pencarian Anda.
                           </div>
                         </td>
-                      </tr>
-                    )) : (
-                      <tr>
-                        <td colSpan={5} style={{ textAlign: 'center', padding: '2rem', color: '#718096' }}>Tidak ada project ditemukan</td>
                       </tr>
                     )}
                   </tbody>
                 </table>
               </div>
 
-              {totalPages > 1 && (
-                <div className="pagination">
-                  <button 
-                    className="page-btn" 
-                    onClick={() => handlePageChange(currentPage - 1)}
-                    disabled={currentPage === 1}
-                  >
-                    &lt;
-                  </button>
-                  {[...Array(totalPages)].map((_, i) => (
-                    <button 
-                      key={i + 1}
-                      className={`page-btn ${currentPage === i + 1 ? 'active' : ''}`}
-                      onClick={() => handlePageChange(i + 1)}
-                    >
-                      {i + 1}
-                    </button>
-                  ))}
-                  <button 
-                    className="page-btn" 
-                    onClick={() => handlePageChange(currentPage + 1)}
-                    disabled={currentPage === totalPages}
-                  >
-                    &gt;
-                  </button>
+              <div className="catalogue-footer">
+                <div className="catalogue-info">
+                  {filteredProjects.length > 0 ? (
+                    <>Showing <strong>{indexOfFirstItem + 1}</strong> to <strong>{Math.min(indexOfLastItem, filteredProjects.length)}</strong> of <strong>{filteredProjects.length}</strong> projects</>
+                  ) : (
+                    <>Showing <strong>0</strong> projects</>
+                  )}
                 </div>
-              )}
+                {totalPages > 1 && (
+                  <div className="pagination">
+                    <button 
+                      className="page-btn" 
+                      onClick={() => handlePageChange(currentPage - 1)}
+                      disabled={currentPage === 1}
+                      title="Previous Page"
+                    >
+                      &larr;
+                    </button>
+                    {[...Array(totalPages)].map((_, i) => (
+                      <button 
+                        key={i + 1}
+                        className={`page-btn ${currentPage === i + 1 ? 'active' : ''}`}
+                        onClick={() => handlePageChange(i + 1)}
+                      >
+                        {i + 1}
+                      </button>
+                    ))}
+                    <button 
+                      className="page-btn" 
+                      onClick={() => handlePageChange(currentPage + 1)}
+                      disabled={currentPage === totalPages}
+                      title="Next Page"
+                    >
+                      &rarr;
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           )}
 
